@@ -455,6 +455,35 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
+    /* Hidden YouTube Background Audio Container (1px rendered so browsers allow playback) */
+    #ytPlayerWrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    /* Animated Equalizer Bars for Music Pill */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff6933, #4d54ff);
+      height: 6px;
+      transition: height 0.25s ease;
+    }
+    .music-playing .eq-bar:nth-child(1) { animation: eqBounce 0.85s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out 0.15s infinite; }
+    .music-playing .eq-bar:nth-child(3) { animation: eqBounce 0.95s ease-in-out 0.3s infinite; }
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 16px; }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
 
@@ -1042,6 +1071,36 @@
     </footer>
   </main>
 
+  <!-- Hidden YouTube Background Music Player -->
+  <div id="ytPlayerWrap" aria-hidden="true">
+    <div id="ytBgPlayer"></div>
+  </div>
+
+  <!-- Floating Mini Music Control Pill (appears after opening envelope) -->
+  <div id="musicPill"
+    class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-black/85 border border-white/15 backdrop-blur-xl shadow-accent-dual opacity-0 pointer-events-none translate-y-4 transition-all duration-500">
+    <button id="musicPillToggle" type="button" aria-label="Reproducir o pausar música de fondo"
+      class="flex items-center gap-2.5 text-left cursor-pointer touch-manipulation group">
+      <div id="musicEq" class="flex items-end gap-[3px] h-4 w-4 justify-center">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <div class="leading-tight">
+        <span id="musicStatusLabel" class="block text-[11px] font-semibold text-white group-hover:text-brand-orangeGlow transition">Música de fondo</span>
+        <span id="musicSubLabel" class="block text-[9px] text-white/55">Tocar para pausar</span>
+      </div>
+    </button>
+    <a id="ytExternalFallback" href="https://music.youtube.com/watch?v=uh5jGOkodw8" target="_blank" rel="noopener noreferrer"
+      title="Abrir en YouTube Music"
+      class="hidden items-center gap-1 pl-2.5 ml-1 border-l border-white/15 text-[10px] font-semibold text-brand-orangeGlow hover:text-white transition">
+      <span>Abrir YT</span>
+      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+      </svg>
+    </a>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] max-w-[90vw] text-center px-5 py-3 rounded-full bg-black/90 border border-brand-orange/60 text-white text-xs sm:text-sm font-medium shadow-accent-orange backdrop-blur-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
@@ -1063,6 +1122,7 @@
       dayLabel: 'Miércoles 16',
       timeLabel: '1:00 P.M.',
       locationLabel: 'En mi casa de habitación',
+      youtubeVideoId: 'uh5jGOkodw8',
       explicitIsoDate: null
     };
 
@@ -1141,6 +1201,137 @@
         osc.stop(now + idx * 0.08 + 1.2);
       });
     }
+
+    /* ---------------------------------------------------------
+       2B. MÚSICA DE FONDO DESDE YOUTUBE (AL ABRIR LA CARTA)
+       --------------------------------------------------------- */
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytBlocked = false;
+    let pendingMusicPlay = false;
+    let isMusicPlaying = false;
+    let fadeInterval = null;
+
+    const musicPill = document.getElementById('musicPill');
+    const musicPillToggle = document.getElementById('musicPillToggle');
+    const musicEq = document.getElementById('musicEq');
+    const musicStatusLabel = document.getElementById('musicStatusLabel');
+    const musicSubLabel = document.getElementById('musicSubLabel');
+    const ytExternalFallback = document.getElementById('ytExternalFallback');
+
+    function updateMusicUI(playing, blocked = false) {
+      isMusicPlaying = playing;
+      musicEq.classList.toggle('music-playing', playing);
+      if (blocked) {
+        musicStatusLabel.textContent = 'Audio en YouTube';
+        musicSubLabel.textContent = 'Abre desde servidor o YT';
+        ytExternalFallback.classList.remove('hidden');
+        ytExternalFallback.classList.add('inline-flex');
+        return;
+      }
+      musicStatusLabel.textContent = playing ? 'Música sonando' : 'Música pausada';
+      musicSubLabel.textContent = playing ? 'Tocar para pausar' : 'Tocar para reproducir';
+    }
+
+    function fadeInYouTubeVolume(targetVol = 65) {
+      clearInterval(fadeInterval);
+      if (!ytPlayer || !ytReady) return;
+      let vol = 0;
+      ytPlayer.setVolume(0);
+      fadeInterval = setInterval(() => {
+        vol += 5;
+        if (vol >= targetVol) {
+          ytPlayer.setVolume(targetVol);
+          clearInterval(fadeInterval);
+        } else {
+          ytPlayer.setVolume(vol);
+        }
+      }, 90);
+    }
+
+    function startBackgroundMusic() {
+      if (!soundEnabled || ytBlocked) return;
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.unMute();
+          ytPlayer.playVideo();
+          fadeInYouTubeVolume(65);
+          updateMusicUI(true);
+        } catch (_) {
+          pendingMusicPlay = true;
+        }
+      } else {
+        pendingMusicPlay = true;
+      }
+    }
+
+    function pauseBackgroundMusic() {
+      clearInterval(fadeInterval);
+      pendingMusicPlay = false;
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try { ytPlayer.pauseVideo(); } catch (_) {}
+      }
+      updateMusicUI(false, ytBlocked);
+    }
+
+    // Load YouTube IFrame Player API
+    window.onYouTubeIframeAPIReady = function () {
+      const playerVars = {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0,
+        playlist: EVENT_CONFIG.youtubeVideoId
+      };
+      if (window.location.protocol.startsWith('http')) {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new YT.Player('ytBgPlayer', {
+        height: '1',
+        width: '1',
+        videoId: EVENT_CONFIG.youtubeVideoId,
+        playerVars,
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (pendingMusicPlay && soundEnabled && !ytBlocked) {
+              pendingMusicPlay = false;
+              startBackgroundMusic();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              updateMusicUI(true);
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              updateMusicUI(false);
+            } else if (event.data === YT.PlayerState.ENDED) {
+              if (soundEnabled) ytPlayer.playVideo();
+            }
+          },
+          onError: () => {
+            ytBlocked = true;
+            updateMusicUI(false, true);
+          }
+        }
+      });
+    };
+
+    (function loadYouTubeApi() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = () => {
+        ytBlocked = true;
+        updateMusicUI(false, true);
+      };
+      document.head.appendChild(tag);
+    })();
 
     /* ---------------------------------------------------------
        3. FONDO DINÁMICO DE PARTÍCULAS (CANVAS 60FPS)
@@ -1298,6 +1489,7 @@
       envelopeOpened = true;
       envelope3D.classList.add('is-opening');
       playCeremonialChime('open');
+      startBackgroundMusic();
 
       setTimeout(() => {
         launchConfetti(window.innerWidth / 2, window.innerHeight * 0.48, 115);
@@ -1306,6 +1498,7 @@
       setTimeout(() => {
         envelopeOverlay.classList.add('hidden-stage');
         mainNav.classList.remove('opacity-0', 'pointer-events-none');
+        musicPill.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 1150);
     }
@@ -1316,6 +1509,8 @@
       envelope3D.style.transform = '';
       envelopeOverlay.classList.remove('hidden-stage');
       mainNav.classList.add('opacity-0', 'pointer-events-none');
+      musicPill.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      pauseBackgroundMusic();
     }
 
     envelope3D.addEventListener('click', openEnvelope);
@@ -1369,12 +1564,26 @@
     const soundIconOn = document.getElementById('soundIconOn');
     const soundIconOff = document.getElementById('soundIconOff');
 
-    soundToggle.addEventListener('click', () => {
+    function toggleSoundState() {
       soundEnabled = !soundEnabled;
       soundIconOn.classList.toggle('hidden', !soundEnabled);
       soundIconOff.classList.toggle('hidden', soundEnabled);
-      if (soundEnabled) playCeremonialChime('click');
-      showToast(soundEnabled ? 'Sonido ceremonial activado' : 'Sonido silenciado');
+      if (soundEnabled) {
+        if (envelopeOpened) startBackgroundMusic();
+        showToast(ytBlocked ? 'Abre desde un servidor web o YouTube Music 🎵' : 'Música de fondo activada 🎵');
+      } else {
+        pauseBackgroundMusic();
+        showToast('Música silenciada');
+      }
+    }
+
+    soundToggle.addEventListener('click', toggleSoundState);
+    musicPillToggle.addEventListener('click', () => {
+      if (ytBlocked) {
+        window.open(`https://music.youtube.com/watch?v=${EVENT_CONFIG.youtubeVideoId}`, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      toggleSoundState();
     });
 
     document.getElementById('celebrateHeroBtn').addEventListener('click', (e) => {
