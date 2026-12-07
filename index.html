@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Invitación de Graduación · José Geremías Funes Hernández</title>
+  <meta name="description"
+    content="Invitación digital al Culto de Acción de Gracias con motivo de Graduación de José Geremías Fones Hernández." />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Google Fonts: Ceremonial Serif + Calligraphic Script + Modern UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#000000',
+              obsidian: '#08080e',
+              surface: '#10101a',
+              orange: '#ff6933',
+              orangeGlow: '#ff8a5c',
+              blue: '#1c21d1',
+              blueBright: '#4d54ff',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'accent-orange': '0 0 35px -6px rgba(255, 105, 51, 0.55)',
+            'accent-blue': '0 0 40px -6px rgba(28, 33, 209, 0.65)',
+            'accent-dual': '0 15px 50px -12px rgba(28, 33, 209, 0.45), 0 0 35px -10px rgba(255, 105, 51, 0.35)',
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'float-delayed': 'floatSlow 9s ease-in-out 2s infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'shimmer': 'shimmer 4s linear infinite',
+            'spin-slow': 'spin 28s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1.2deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.75', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.06)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-black: #000000;
+      --color-orange: #ff6933;
+      --color-blue: #1c21d1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      overflow-x: clip;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #1c21d1, #ff6933);
+      border-radius: 999px;
+    }
+
+    /* Background & Confetti Canvases */
+    #bgCanvas,
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #bgCanvas {
+      z-index: 0;
+    }
+
+    #confettiCanvas {
+      z-index: 90;
+    }
+
+    /* Ambient Glow Orbs */
+    .glow-orb-blue {
+      background: radial-gradient(circle, rgba(28, 33, 209, 0.42) 0%, rgba(28, 33, 209, 0.12) 45%, transparent 72%);
+    }
+
+    .glow-orb-orange {
+      background: radial-gradient(circle, rgba(255, 105, 51, 0.34) 0%, rgba(255, 105, 51, 0.1) 45%, transparent 72%);
+    }
+
+    /* Shimmering Ceremonial Text */
+    .text-triumph-gradient {
+      background: linear-gradient(110deg, #ffffff 15%, #ff8a5c 40%, #ff6933 52%, #7d83ff 75%, #ffffff 95%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    .text-orange-gold {
+      background: linear-gradient(135deg, #fff3ed 0%, #ff9b73 45%, #ff6933 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Glassmorphic Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(16, 16, 28, 0.88) 0%, rgba(5, 5, 10, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(255, 105, 51, 0.16),
+          rgba(28, 33, 209, 0.12) 45%,
+          transparent 72%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .spotlight-card:hover::before {
+        opacity: 1;
+      }
+
+      .spotlight-card:hover {
+        border-color: rgba(255, 105, 51, 0.42);
+        box-shadow: 0 20px 50px -15px rgba(28, 33, 209, 0.4), 0 0 28px -8px rgba(255, 105, 51, 0.28);
+      }
+    }
+
+    /* Ceremonial Double Border Frame */
+    .ceremonial-frame {
+      position: relative;
+    }
+
+    .ceremonial-frame::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 105, 51, 0.22);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .ceremonial-frame::after {
+        inset: 12px;
+      }
+    }
+
+    /* 3D Interactive Envelope Stage (Fully Responsive across Mobile Portrait/Landscape, Tablet & Desktop) */
+    #envelopeOverlay {
+      perspective: 1400px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+      min-height: 100dvh;
+    }
+
+    #envelopeOverlay.hidden-stage {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-3d {
+      position: relative;
+      width: clamp(260px, 86vw, 430px);
+      height: clamp(178px, 56vw, 285px);
+      max-height: 44dvh;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #11111d 0%, #050508 55%, #0a0c24 100%);
+      border: 1.5px solid rgba(255, 105, 51, 0.38);
+      box-shadow:
+        0 26px 75px rgba(0, 0, 0, 0.9),
+        0 0 55px rgba(28, 33, 209, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .envelope-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1c21d1, #ff6933, #1c21d1);
+    }
+
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(28, 33, 209, 0.18), rgba(8, 8, 15, 0.92));
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      border-left: 1px solid rgba(28, 33, 209, 0.3);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(255, 105, 51, 0.15), rgba(8, 8, 15, 0.94));
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #07070d 0%, #121226 65%, #161838 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-top: 1px solid rgba(255, 105, 51, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #151738 0%, #09090f 70%, #1d110d 100%);
+      border: 1px solid rgba(255, 105, 51, 0.55);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      transform: translateY(8%);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 6;
+    }
+
+    .envelope-flap-face {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: linear-gradient(180deg, #17193a 0%, #0d0e1a 60%, #1a1210 100%);
+      border-top: 2px solid #ff6933;
+      box-shadow: inset 0 -15px 30px rgba(255, 105, 51, 0.14);
+    }
+
+    /* Wax Seal Button */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: clamp(58px, 16vw, 78px);
+      height: clamp(58px, 16vw, 78px);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ff9369 0%, #ff6933 48%, #b3380d 100%);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 0 0 6px rgba(28, 33, 209, 0.45),
+        0 0 35px rgba(255, 105, 51, 0.85),
+        inset 0 3px 8px rgba(255, 255, 255, 0.45),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-3d:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow:
+        0 0 0 10px rgba(28, 33, 209, 0.6),
+        0 0 50px rgba(255, 105, 51, 1);
+    }
+
+    /* Open Animation States */
+    .envelope-3d.is-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.45);
+      opacity: 0;
+    }
+
+    .envelope-3d.is-opening .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    .envelope-3d.is-opening .envelope-letter {
+      transform: translateY(-65%) scale(1.05);
+      z-index: 8;
+      box-shadow: 0 0 45px rgba(255, 105, 51, 0.55), 0 0 70px rgba(28, 33, 209, 0.5);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Feather SVG Stroke Draw */
+    .feather-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawFeather 3.2s ease forwards 0.4s;
+    }
+
+    @keyframes drawFeather {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Floating Reaction Particle */
+    .reaction-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 95;
+      font-size: 1.7rem;
+      animation: floatUpFade 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        transform: translate(-50%, 0) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -20px) scale(1.15) rotate(-8deg);
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--drift, 0px)), -180px) scale(0.9) rotate(14deg);
+        opacity: 0;
+      }
+    }
+
+    /* Hero 3D Tilt */
+    .tilt-stage {
+      perspective: 1200px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Fluid Ceremonial Typography */
+    .hero-name {
+      font-size: clamp(1.75rem, 6.2vw, 3.45rem);
+      line-height: 1.15;
+    }
+
+    .hero-script {
+      font-size: clamp(3.3rem, 14vw, 6.4rem);
+      line-height: 1.05;
+    }
+
+    /* Countdown Digit Glow */
+    .digit-box {
+      background: linear-gradient(180deg, rgba(28, 33, 209, 0.22) 0%, rgba(10, 10, 18, 0.92) 52%, rgba(255, 105, 51, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+    }
+
+    .digit-box::after {
+      content: '';
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-brand-black text-white selection:bg-brand-orange selection:text-white antialiased">
+
+  <!-- Interactive Ambient Starfield & Particle Canvas -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Glow Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div
+      class="glow-orb-blue w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] rounded-full absolute -top-32 -left-28 animate-float-slow">
+    </div>
+    <div
+      class="glow-orb-orange w-[300px] h-[300px] sm:w-[460px] sm:h-[460px] rounded-full absolute top-1/3 -right-28 animate-float-delayed">
+    </div>
+    <div
+      class="glow-orb-blue w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full absolute -bottom-28 left-1/4 animate-float-slow">
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-white/5">
+    <div id="scrollProgress"
+      class="h-full w-0 bg-gradient-to-r from-brand-blue via-brand-orange to-brand-orangeGlow transition-[width] duration-150">
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACTO 1: SOBRE CEREMONIAL 3D INTERACTIVO (INTRO OVERLAY)
+       ========================================================= -->
+  <div id="envelopeOverlay"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 py-6 overflow-y-auto bg-black/95 backdrop-blur-xl">
+    <!-- Subtle Top Label -->
+    <div class="mb-5 sm:mb-7 text-center animate-float-slow">
+      <div
+        class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-brand-blue/50 bg-brand-blue/15 text-[10px] sm:text-xs tracking-[0.22em] sm:tracking-[0.26em] uppercase text-white/90 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+        Invitación de Graduación
+      </div>
+      <p class="mt-2.5 sm:mt-3 font-serif italic text-base sm:text-xl text-white/75">
+        Has recibido una invitación muy especial
+      </p>
+    </div>
+
+    <!-- 3D Envelope -->
+    <div id="envelope3D" class="envelope-3d shrink-0" role="button" tabindex="0"
+      aria-label="Abrir sobre de invitación de graduación">
+      <div class="envelope-body">
+        <div class="envelope-ribbon"></div>
+
+        <!-- Inner Peeking Card -->
+        <div class="envelope-letter">
+          <span class="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-brand-orange font-bold">Culto de
+            Acción de Gracias</span>
+          <span class="font-script text-2xl sm:text-4xl text-white mt-0.5 sm:mt-1">Graduación</span>
+          <span class="font-display text-[11px] sm:text-sm tracking-[0.12em] text-white/90 mt-1">José Geremías Fones
+            Hernández</span>
+        </div>
+
+        <!-- Geometric Folds -->
+        <div class="envelope-pocket-left"></div>
+        <div class="envelope-pocket-right"></div>
+        <div class="envelope-pocket-bottom"></div>
+
+        <!-- Animated Top Flap -->
+        <div class="envelope-flap">
+          <div class="envelope-flap-face"></div>
+        </div>
+
+        <!-- Wax Seal -->
+        <div class="wax-seal">
+          <svg class="w-7 h-7 sm:w-9 sm:h-9 text-white drop-shadow" viewBox="0 0 24 24" fill="currentColor"
+            aria-hidden="true">
+            <path
+              d="M12 3L1 8.5L12 14L21 9.5V16H23V8.5L12 3ZM5 12.2V16.2C5 18.4 8.1 20 12 20C15.9 20 19 18.4 19 16.2V12.2L12 15.7L5 12.2Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Prompt -->
+    <div class="mt-6 sm:mt-9 flex flex-col items-center gap-2.5 sm:gap-3 text-center">
+      <button id="openEnvelopeBtn"
+        class="group relative inline-flex items-center gap-3 px-7 sm:px-8 py-3 sm:py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-wider uppercase text-white bg-gradient-to-r from-brand-blue via-brand-blue to-brand-orange shadow-accent-dual hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer touch-manipulation">
+        <span>Abrir Invitación</span>
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor"
+          stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+      <p class="text-[11px] sm:text-xs text-white/45 tracking-wide px-4">Toca el sello o presiona el botón para
+        descubrir la carta</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVEGACIÓN FLOTANTE GLASSMORPHIC
+       ========================================================= -->
+  <header id="mainNav"
+    class="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl opacity-0 pointer-events-none transition-all duration-700">
+    <nav
+      class="flex items-center justify-between gap-2 px-2.5 sm:px-4 py-2 rounded-full bg-black/80 border border-white/15 backdrop-blur-xl shadow-accent-blue">
+      <!-- Mini Graduation Icon -->
+      <a href="#inicio" class="flex items-center gap-2 shrink-0 group" aria-label="Ir al inicio">
+        <span
+          class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-blue to-brand-orange flex items-center justify-center shadow-accent-orange group-hover:rotate-12 transition-transform">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 3L1 8.5L12 14L21 9.5V16H23V8.5L12 3ZM5 12.2V16.2C5 18.4 8.1 20 12 20C15.9 20 19 18.4 19 16.2V12.2L12 15.7L5 12.2Z" />
+          </svg>
+        </span>
+        <span class="font-display text-xs font-bold tracking-[0.18em] hidden md:inline text-white/90">GRADUACIÓN</span>
+      </a>
+
+      <!-- Anchor Links -->
+      <div class="flex items-center gap-0.5 sm:gap-2 text-[11px] sm:text-xs font-medium text-white/80">
+        <a href="#inicio"
+          class="px-2.5 sm:px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition">Inicio</a>
+        <a href="#dedicatoria"
+          class="px-2.5 sm:px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition">Dedicatoria</a>
+        <a href="#detalles"
+          class="px-2.5 sm:px-3 py-1.5 rounded-full bg-brand-orange/20 text-brand-orangeGlow border border-brand-orange/40 hover:bg-brand-orange hover:text-white transition">Detalles</a>
+      </div>
+
+      <!-- Controls: Sound + Replay Envelope -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="soundToggle" title="Activar/Desactivar sonido ceremonial" aria-label="Activar o desactivar sonido"
+          class="w-8 h-8 rounded-full border border-white/15 bg-white/5 hover:border-brand-orange/60 hover:bg-brand-orange/20 flex items-center justify-center transition cursor-pointer touch-manipulation">
+          <svg id="soundIconOn" class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="soundIconOff" class="w-4 h-4 text-white/50 hidden" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+        <button id="replayEnvelopeBtn" title="Volver a ver el sobre" aria-label="Volver a ver el sobre"
+          class="w-8 h-8 rounded-full border border-white/15 bg-white/5 hover:border-brand-blueBright hover:bg-brand-blue/30 flex items-center justify-center transition cursor-pointer touch-manipulation">
+          <svg class="w-4 h-4 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL DE LA INVITACIÓN
+       ========================================================= -->
+  <main id="invitationMain" class="relative z-10 pb-16 sm:pb-24">
+
+    <!-- =======================================================
+         ACTO 2: HERO CEREMONIAL CON TARJETA 3D INTERACTIVA
+         ======================================================= -->
+    <section id="inicio"
+      class="min-h-[100dvh] flex items-center justify-center px-3.5 sm:px-6 pt-20 sm:pt-24 pb-10 sm:pb-12">
+      <div class="w-full max-w-4xl tilt-stage">
+        <div id="heroCard"
+          class="tilt-card spotlight-card ceremonial-frame rounded-[24px] sm:rounded-[30px] p-5 sm:p-10 md:p-14 text-center shadow-accent-dual">
+
+          <!-- Decorative Top Accent Bar -->
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-36 sm:w-56 h-1.5 rounded-b-full bg-gradient-to-r from-brand-blue via-brand-orange to-brand-blue">
+          </div>
+
+          <!-- Corner Ornaments -->
+          <div
+            class="absolute top-4 left-4 sm:top-5 sm:left-5 w-5 h-5 sm:w-7 sm:h-7 border-t-2 border-l-2 border-brand-orange/60 rounded-tl-lg pointer-events-none">
+          </div>
+          <div
+            class="absolute top-4 right-4 sm:top-5 sm:right-5 w-5 h-5 sm:w-7 sm:h-7 border-t-2 border-r-2 border-brand-blueBright/70 rounded-tr-lg pointer-events-none">
+          </div>
+          <div
+            class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 w-5 h-5 sm:w-7 sm:h-7 border-b-2 border-l-2 border-brand-blueBright/70 rounded-bl-lg pointer-events-none">
+          </div>
+          <div
+            class="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 w-5 h-5 sm:w-7 sm:h-7 border-b-2 border-r-2 border-brand-orange/60 rounded-br-lg pointer-events-none">
+          </div>
+
+          <!-- Ceremonial Graduation Emblem -->
+          <div class="flex flex-col items-center pt-2">
+            <div class="relative mb-4 sm:mb-5">
+              <div
+                class="absolute -inset-2.5 sm:-inset-3 rounded-full border border-dashed border-brand-orange/40 animate-spin-slow">
+              </div>
+              <div
+                class="relative w-16 h-16 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-brand-blue via-black to-brand-orange/90 p-[2px] shadow-accent-dual">
+                <div class="w-full h-full rounded-full bg-black flex items-center justify-center">
+                  <svg class="w-9 h-9 sm:w-11 sm:h-11 text-brand-orange drop-shadow-[0_0_12px_rgba(255,105,51,0.75)]"
+                    viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M32 10L6 23L32 36L58 23L32 10Z" fill="url(#capGrad)" stroke="#ffffff" stroke-width="1.8"
+                      stroke-linejoin="round" />
+                    <path d="M16 28V41C16 45.5 23.2 49 32 49C40.8 49 48 45.5 48 41V28" stroke="#ffffff" stroke-width="2"
+                      stroke-linecap="round" />
+                    <path d="M54 25V41" stroke="#ff6933" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="54" cy="43.5" r="3" fill="#ff6933" />
+                    <defs>
+                      <linearGradient id="capGrad" x1="6" y1="10" x2="58" y2="36" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#1c21d1" />
+                        <stop offset="1" stop-color="#ff6933" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-brand-blue/20 border border-brand-blueBright/40 text-[10px] sm:text-xs font-semibold tracking-[0.2em] sm:tracking-[0.24em] uppercase text-white/95">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+              Invitación Especial
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+            </div>
+          </div>
+
+          <!-- Graduate Name -->
+          <div class="mt-6 sm:mt-9 px-1">
+            <h1 class="hero-name font-display font-bold tracking-wide text-triumph-gradient break-words">
+              José Geremías<br class="sm:hidden" /> Fones Hernández
+            </h1>
+            <div class="mt-3.5 sm:mt-4 flex items-center justify-center gap-3">
+              <span class="h-[1px] w-12 sm:w-24 bg-gradient-to-r from-transparent to-brand-blueBright"></span>
+              <span class="w-2 h-2 rotate-45 bg-brand-orange shadow-accent-orange"></span>
+              <span class="h-[1px] w-12 sm:w-24 bg-gradient-to-l from-transparent to-brand-orange"></span>
+            </div>
+          </div>
+
+          <!-- Honor Line (Exact text from physical card) -->
+          <p class="mt-5 sm:mt-6 font-serif text-lg sm:text-2xl text-white/85 italic px-2">
+            Tiene el honor de invitar a Ud. y apreciable familia a:
+          </p>
+
+          <!-- Event Motive -->
+          <div
+            class="mt-3.5 sm:mt-4 inline-block px-4 sm:px-5 py-2 rounded-2xl bg-white/[0.04] border border-white/10 max-w-full">
+            <p class="text-xs sm:text-base md:text-lg font-medium tracking-wide text-white">
+              Culto de acción de gracias con motivo de
+            </p>
+          </div>
+
+          <!-- Monumental "Graduación" with Feather Watermark SVG -->
+          <div class="relative my-4 sm:my-7 flex items-center justify-center py-2 overflow-hidden">
+            <svg class="absolute w-64 sm:w-96 max-w-full h-auto opacity-35 pointer-events-none select-none"
+              viewBox="0 0 360 130" fill="none" aria-hidden="true">
+              <path class="feather-path" d="M25 112 C95 92, 195 58, 335 16" stroke="url(#featherGrad)"
+                stroke-width="2.2" stroke-linecap="round" />
+              <path class="feather-path"
+                d="M85 95 C115 48, 195 16, 335 16 C285 52, 225 90, 128 96 C108 97, 94 97, 85 95 Z"
+                fill="url(#featherFill)" stroke="url(#featherGrad)" stroke-width="1.2" />
+              <path d="M140 78 L175 45 M175 68 L215 35 M215 56 L255 27 M255 44 L290 22" stroke="rgba(255,255,255,0.28)"
+                stroke-width="1" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="featherGrad" x1="25" y1="112" x2="335" y2="16" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1c21d1" />
+                  <stop offset="0.55" stop-color="#ff6933" />
+                  <stop offset="1" stop-color="#ffffff" />
+                </linearGradient>
+                <linearGradient id="featherFill" x1="85" y1="95" x2="335" y2="16" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="rgba(28, 33, 209, 0.35)" />
+                  <stop offset="1" stop-color="rgba(255, 105, 51, 0.25)" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <h2
+              class="hero-script relative font-script text-orange-gold drop-shadow-[0_6px_28px_rgba(255,105,51,0.4)] py-1 px-2">
+              Graduación
+            </h2>
+          </div>
+
+          <!-- Quick Highlight Chips -->
+          <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm">
+            <span
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-brand-blue/25 border border-brand-blueBright/45 text-white font-medium">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+              Miércoles 16
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-brand-orange/20 border border-brand-orange/45 text-white font-medium">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orangeGlow shrink-0" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              1:00 P.M.
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/10 border border-white/20 text-white font-medium">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+              </svg>
+              En mi casa de habitación
+            </span>
+          </div>
+
+          <!-- Interactive Action Buttons -->
+          <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a href="#dedicatoria"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-orange to-[#ff4d1a] text-white font-semibold text-sm tracking-wide shadow-accent-orange hover:scale-105 active:scale-95 transition-all">
+              <span>Ver Dedicatoria</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+
+            <button id="celebrateHeroBtn" type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-blue/25 border border-brand-blueBright/60 text-white font-semibold text-sm tracking-wide hover:bg-brand-blue hover:shadow-accent-blue hover:scale-105 active:scale-95 transition-all cursor-pointer touch-manipulation">
+              <span>🎓 Lanzar Birrete</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ACTO 3: DEDICATORIA ESPECIAL (PANEL SUPERIOR DE LA CARTA)
+         ======================================================= -->
+    <section id="dedicatoria" class="py-10 sm:py-16 md:py-20 px-3.5 sm:px-6">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="spotlight-card rounded-[24px] sm:rounded-[28px] p-6 sm:p-10 md:p-12 relative overflow-hidden">
+          <!-- Side Vertical Accent Ribbon -->
+          <div
+            class="absolute left-0 top-8 bottom-8 sm:top-10 sm:bottom-10 w-1.5 rounded-r-full bg-gradient-to-b from-brand-blue via-brand-orange to-brand-blue">
+          </div>
+
+          <div class="flex flex-col items-center text-center">
+            <!-- Cap & Rolled Diploma Emblem -->
+            <div
+              class="mb-4 sm:mb-5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-brand-blue/20 to-brand-orange/15 border border-white/10">
+              <svg class="w-14 h-11 sm:w-16 sm:h-12" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+                <path d="M48 6L12 20L48 34L84 20L48 6Z" fill="rgba(28,33,209,0.35)" stroke="#ffffff" stroke-width="2"
+                  stroke-linejoin="round" />
+                <path d="M26 26V38C26 42 35.8 45 48 45C60.2 45 70 42 70 38V26" stroke="#ffffff" stroke-width="2" />
+                <path d="M76 23V37" stroke="#ff6933" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="76" cy="39" r="3" fill="#ff6933" />
+                <rect x="26" y="47" width="44" height="10" rx="5" fill="rgba(255,105,51,0.22)" stroke="#ff6933"
+                  stroke-width="1.8" />
+                <path d="M45 47V57M51 47V57" stroke="#1c21d1" stroke-width="2.4" />
+              </svg>
+            </div>
+
+            <span
+              class="text-[11px] sm:text-xs font-bold tracking-[0.26em] sm:tracking-[0.3em] uppercase text-brand-orange">Dedicatoria
+              Especial</span>
+
+            <p class="mt-4 sm:mt-5 max-w-2xl font-serif text-lg sm:text-2xl text-white/80 leading-relaxed px-1">
+              “Dedico este triunfo a todos mis seres queridos, que me han apoyado para que alcance la meta que me
+              propuse y en especial a:”
+            </p>
+
+            <!-- Handwritten-inspired Highlight Quote Box -->
+            <div
+              class="mt-6 sm:mt-7 w-full max-w-2xl relative rounded-2xl p-5 sm:p-8 bg-gradient-to-br from-brand-blue/20 via-black/80 to-brand-orange/20 border border-brand-orange/40 shadow-accent-dual">
+              <span
+                class="absolute -top-4 left-4 sm:-top-5 sm:left-6 font-serif text-5xl sm:text-6xl text-brand-orange/60 select-none">“</span>
+              <p id="dedicationQuote"
+                class="font-serif italic text-xl sm:text-3xl md:text-4xl font-semibold text-white leading-snug px-2">
+                Dios y a mi familia por el apoyo que me han brindado.
+              </p>
+              <span
+                class="absolute -bottom-8 right-4 sm:-bottom-9 sm:right-6 font-serif text-5xl sm:text-6xl text-brand-blueBright/60 select-none">”</span>
+            </div>
+
+            <!-- Interactive Applause / Blessing Reactions -->
+            <div class="mt-8 sm:mt-9 flex flex-col items-center gap-3 w-full">
+              <span class="text-[11px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white/50">Envía
+                un gesto de celebración:</span>
+              <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                <button type="button" data-emoji="🙏"
+                  class="reaction-btn group flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/5 border border-white/15 hover:border-brand-blueBright hover:bg-brand-blue/25 transition active:scale-90 cursor-pointer touch-manipulation">
+                  <span class="text-base sm:text-lg group-hover:scale-125 transition-transform">🙏</span>
+                  <span class="text-xs font-semibold text-white/90">Bendiciones</span>
+                  <span class="reaction-count text-xs text-brand-orangeGlow font-bold" data-key="bless">12</span>
+                </button>
+                <button type="button" data-emoji="🎓"
+                  class="reaction-btn group flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/5 border border-white/15 hover:border-brand-orange hover:bg-brand-orange/25 transition active:scale-90 cursor-pointer touch-manipulation">
+                  <span class="text-base sm:text-lg group-hover:scale-125 transition-transform">🎓</span>
+                  <span class="text-xs font-semibold text-white/90">¡Logro!</span>
+                  <span class="reaction-count text-xs text-brand-orangeGlow font-bold" data-key="grad">18</span>
+                </button>
+                <button type="button" data-emoji="👏"
+                  class="reaction-btn group flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/5 border border-white/15 hover:border-brand-orange hover:bg-brand-orange/25 transition active:scale-90 cursor-pointer touch-manipulation">
+                  <span class="text-base sm:text-lg group-hover:scale-125 transition-transform">👏</span>
+                  <span class="text-xs font-semibold text-white/90">Aplausos</span>
+                  <span class="reaction-count text-xs text-brand-orangeGlow font-bold" data-key="clap">24</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ACTO 4: DETALLES DEL EVENTO & CUENTA REGRESIVA EN VIVO
+         ======================================================= -->
+    <section id="detalles" class="py-10 sm:py-16 md:py-20 px-3.5 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <!-- Section Title -->
+        <div class="text-center mb-9 sm:mb-12 reveal">
+          <span
+            class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.24em] sm:tracking-[0.28em] uppercase text-brand-orange">
+            <span class="w-5 sm:w-6 h-[1px] bg-brand-orange"></span>
+            Que se efectuará
+            <span class="w-5 sm:w-6 h-[1px] bg-brand-orange"></span>
+          </span>
+          <h3 class="mt-2.5 sm:mt-3 font-display text-2xl sm:text-4xl font-bold text-white">
+            Detalles de la Celebración
+          </h3>
+          <p class="mt-2 font-serif italic text-base sm:text-lg text-white/70 px-2">
+            Acompáñanos a dar gracias a Dios por esta gran meta alcanzada
+          </p>
+        </div>
+
+        <!-- 3 Interactive Info Cards (1 col mobile, 2+1 balanced tablet, 3 cols desktop) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 reveal">
+          <!-- Card 1: Fecha -->
+          <div class="spotlight-card rounded-3xl p-6 sm:p-7 text-center group">
+            <div
+              class="mx-auto w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-brand-blue/25 border border-brand-blueBright/50 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 group-hover:bg-brand-blue transition-all duration-300 shadow-accent-blue p-3">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+            </div>
+            <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-brand-orange">El Día</span>
+            <h4 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">Miércoles 16</h4>
+            <p id="resolvedMonthLabel" class="mt-2 text-xs sm:text-sm text-white/65">Culto de Acción de Gracias</p>
+          </div>
+
+          <!-- Card 2: Hora -->
+          <div class="spotlight-card rounded-3xl p-6 sm:p-7 text-center group">
+            <div
+              class="mx-auto w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-brand-orange/25 border border-brand-orange/60 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 group-hover:bg-brand-orange transition-all duration-300 shadow-accent-orange p-3">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-brand-orange">Hora</span>
+            <h4 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-white">1:00 P.M.</h4>
+            <p class="mt-2 text-xs sm:text-sm text-white/65">Puntualidad apreciada con cariño</p>
+          </div>
+
+          <!-- Card 3: Lugar -->
+          <div class="spotlight-card rounded-3xl p-6 sm:p-7 text-center group sm:col-span-2 lg:col-span-1">
+            <div
+              class="mx-auto w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-brand-blue/35 to-brand-orange/35 border border-white/25 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 transition-all duration-300 shadow-accent-dual p-3">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </div>
+            <span class="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-brand-orange">Lugar</span>
+            <h4 class="mt-2 font-display text-xl sm:text-2xl font-bold text-white leading-snug">En mi casa de habitación
+            </h4>
+            <p class="mt-2 text-xs sm:text-sm text-white/65">Familia Fones Hernández</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Countdown & Calendar Bar -->
+        <div class="mt-6 sm:mt-8 spotlight-card rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 md:p-10 reveal">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
+            <div class="text-center lg:text-left">
+              <span
+                class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-brand-orange">
+                <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                Cuenta Regresiva
+              </span>
+              <h4 class="mt-2 font-display text-xl sm:text-3xl font-bold text-white">Falta muy poco para celebrar</h4>
+              <p class="mt-1.5 text-xs sm:text-sm text-white/65">Guarda la fecha en tu calendario para no perderte este
+                momento.</p>
+            </div>
+
+            <!-- Live Countdown Digits -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 w-full max-w-md">
+              <div class="digit-box rounded-xl sm:rounded-2xl py-3 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cdDays" class="font-display text-xl sm:text-4xl font-bold text-white">00</div>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-brand-orangeGlow mt-1">Días</div>
+              </div>
+              <div class="digit-box rounded-xl sm:rounded-2xl py-3 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cdHours" class="font-display text-xl sm:text-4xl font-bold text-white">00</div>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-brand-orangeGlow mt-1">Horas</div>
+              </div>
+              <div class="digit-box rounded-xl sm:rounded-2xl py-3 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cdMinutes" class="font-display text-xl sm:text-4xl font-bold text-white">00</div>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-brand-orangeGlow mt-1">Min</div>
+              </div>
+              <div class="digit-box rounded-xl sm:rounded-2xl py-3 sm:py-3.5 px-1 sm:px-2 text-center">
+                <div id="cdSeconds" class="font-display text-xl sm:text-4xl font-bold text-brand-orange">00</div>
+                <div class="text-[9px] sm:text-xs uppercase tracking-widest text-white/75 mt-1">Seg</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar & Share Actions -->
+          <div
+            class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-between gap-3">
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
+              <button id="downloadIcsBtn" type="button"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-brand-blue hover:bg-brand-blueBright text-white text-xs sm:text-sm font-semibold transition shadow-accent-blue cursor-pointer touch-manipulation">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                </svg>
+                Agregar al Calendario (.ics)
+              </button>
+              <a id="googleCalLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-white/5 border border-white/15 hover:border-brand-orange hover:bg-brand-orange/15 text-white text-xs sm:text-sm font-semibold transition">
+                <span>Google Calendar</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+            <button id="copyInviteBtn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-white/5 border border-white/15 hover:border-brand-blueBright hover:bg-brand-blue/20 text-white/90 text-xs sm:text-sm font-medium transition cursor-pointer touch-manipulation">
+              <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+              </svg>
+              <span id="copyInviteLabel">Compartir Invitación</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ACTO 5: CIERRE CEREMONIAL (EXACTO DE LA CARTA ORIGINAL)
+         ======================================================= -->
+    <footer class="pt-6 sm:pt-10 pb-12 sm:pb-16 px-4 text-center reveal">
+      <div class="max-w-3xl mx-auto">
+        <p class="font-serif italic text-xl sm:text-3xl text-white/90 leading-relaxed px-2">
+          “Por su amable asistencia estaremos muy agradecidos”
+        </p>
+
+        <!-- Ornamental Feather & Flourish Divider -->
+        <div class="mt-5 sm:mt-6 flex items-center justify-center">
+          <svg class="w-64 sm:w-96 max-w-full h-12" viewBox="0 0 360 48" fill="none" aria-hidden="true">
+            <circle cx="14" cy="24" r="2.5" fill="#ff6933" />
+            <path d="M22 24 H136" stroke="url(#divLeft)" stroke-width="1.3" />
+            <path d="M55 24 C68 8, 86 8, 86 24 C86 40, 68 40, 60 32" stroke="#1c21d1" stroke-width="1.2"
+              opacity="0.85" />
+            <!-- Center Feather -->
+            <path d="M162 36 C172 28, 184 18, 200 10 C193 22, 182 32, 166 35 Z" fill="url(#centerFeather)"
+              stroke="#ff6933" stroke-width="1.2" />
+            <path d="M156 39 C170 30, 186 19, 201 9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M305 24 C292 8, 274 8, 274 24 C274 40, 292 40, 300 32" stroke="#ff6933" stroke-width="1.2"
+              opacity="0.85" />
+            <path d="M224 24 H338" stroke="url(#divRight)" stroke-width="1.3" />
+            <circle cx="346" cy="24" r="2.5" fill="#1c21d1" />
+            <defs>
+              <linearGradient id="divLeft" x1="22" y1="24" x2="136" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff6933" />
+                <stop offset="1" stop-color="#1c21d1" />
+              </linearGradient>
+              <linearGradient id="divRight" x1="224" y1="24" x2="338" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1c21d1" />
+                <stop offset="1" stop-color="#ff6933" />
+              </linearGradient>
+              <linearGradient id="centerFeather" x1="162" y1="36" x2="200" y2="10" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1c21d1" />
+                <stop offset="1" stop-color="#ff6933" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="mt-4 font-display text-xs tracking-[0.22em] uppercase text-white/50">
+          José Geremías Fones Hernández
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] max-w-[90vw] text-center px-5 py-3 rounded-full bg-black/90 border border-brand-orange/60 text-white text-xs sm:text-sm font-medium shadow-accent-orange backdrop-blur-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    Mensaje copiado
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVO Y MOTOR DE ANIMACIONES
+       ========================================================= -->
+  <script>
+    /**
+     * CONFIGURACIÓN FÁCIL DE PERSONALIZAR
+     * Puedes fijar una fecha exacta ISO en explicitIsoDate (ej. "2026-12-16T13:00:00")
+     * o dejarlo en null para buscar automáticamente el próximo Miércoles 16.
+     */
+    const EVENT_CONFIG = {
+      graduateName: 'José Geremías Fones Hernández',
+      eventTitle: 'Culto de Acción de Gracias · Graduación',
+      dayLabel: 'Miércoles 16',
+      timeLabel: '1:00 P.M.',
+      locationLabel: 'En mi casa de habitación',
+      explicitIsoDate: null
+    };
+
+    /* ---------------------------------------------------------
+       1. RESOLVER PRÓXIMO MIÉRCOLES 16 A LA 1:00 P.M.
+       --------------------------------------------------------- */
+    function getTargetEventDate() {
+      if (EVENT_CONFIG.explicitIsoDate) {
+        return new Date(EVENT_CONFIG.explicitIsoDate);
+      }
+      const now = new Date();
+      let year = now.getFullYear();
+      let month = now.getMonth();
+      for (let i = 0; i < 36; i++) {
+        const candidate = new Date(year, month, 16, 13, 0, 0);
+        if (candidate.getDay() === 3 && candidate > now) {
+          return candidate;
+        }
+        month++;
+        if (month > 11) {
+          month = 0;
+          year++;
+        }
+      }
+      return new Date(now.getFullYear(), now.getMonth(), 16, 13, 0, 0);
+    }
+
+    const targetEventDate = getTargetEventDate();
+    if (EVENT_CONFIG.explicitIsoDate) {
+      const monthNamesEs = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      document.getElementById('resolvedMonthLabel').textContent = `16 de ${monthNamesEs[targetEventDate.getMonth()]} de ${targetEventDate.getFullYear()}`;
+    }
+
+    /* ---------------------------------------------------------
+       2. AUDIO CEREMONIAL SINTETIZADO (WEB AUDIO API - OFFLINE)
+       --------------------------------------------------------- */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playCeremonialChime(type = 'open') {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const notes = type === 'open'
+        ? [523.25, 659.25, 783.99, 1046.5]
+        : type === 'celebrate'
+          ? [587.33, 739.99, 880.0, 1174.66]
+          : [659.25, 987.77];
+
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.15);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 1.2);
+      });
+    }
+
+    /* ---------------------------------------------------------
+       3. FONDO DINÁMICO DE PARTÍCULAS (CANVAS 60FPS)
+       --------------------------------------------------------- */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let bgParticles = [];
+    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function resizeCanvases() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initBgParticles() {
+      const divisor = window.innerWidth < 640 ? 28000 : 22000;
+      const count = Math.min(68, Math.max(22, Math.floor((window.innerWidth * window.innerHeight) / divisor)));
+      const palette = ['#ff6933', '#1c21d1', '#5a60ff', '#ffffff'];
+      bgParticles = Array.from({ length: count }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35 - 0.1,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: Math.random() * 0.65 + 0.2,
+      }));
+    }
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = bgCanvas.width;
+        if (p.x > bgCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = bgCanvas.height;
+        if (p.y > bgCanvas.height) p.y = 0;
+
+        if (isFinePointer) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 1) {
+            p.x += (dx / dist) * 0.45;
+            p.y += (dy / dist) * 0.45;
+          }
+        }
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = p.color;
+        bgCtx.globalAlpha = p.alpha;
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const p2 = bgParticles[j];
+          const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (d < 110) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            bgCtx.strokeStyle = i % 2 === 0 ? '#1c21d1' : '#ff6933';
+            bgCtx.globalAlpha = (1 - d / 110) * 0.14;
+            bgCtx.lineWidth = 0.8;
+            bgCtx.stroke();
+          }
+        }
+      }
+      bgCtx.globalAlpha = 1;
+      requestAnimationFrame(animateBg);
+    }
+
+    /* ---------------------------------------------------------
+       4. MOTOR DE CONFETI CELEBRATORIO
+       --------------------------------------------------------- */
+    let confettiPieces = [];
+
+    function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.45, amount = 90) {
+      const colors = ['#ff6933', '#1c21d1', '#ffffff', '#ff946c', '#5960ff', '#111111'];
+      const scaledAmount = window.innerWidth < 640 ? Math.round(amount * 0.7) : amount;
+      for (let i = 0; i < scaledAmount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 10.5 + 3.5;
+        confettiPieces.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - Math.random() * 5 - 3,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          life: 1,
+          decay: Math.random() * 0.008 + 0.007,
+          shape: Math.random() > 0.35 ? 'rect' : 'circle'
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const p = confettiPieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+
+        if (p.life <= 0 || p.y > confettiCanvas.height + 30) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        if (p.shape === 'rect') {
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.h * 0.7, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    /* ---------------------------------------------------------
+       5. SOBRE 3D INTERACTIVO (APERTURA Y REPLAY)
+       --------------------------------------------------------- */
+    const envelopeOverlay = document.getElementById('envelopeOverlay');
+    const envelope3D = document.getElementById('envelope3D');
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const replayEnvelopeBtn = document.getElementById('replayEnvelopeBtn');
+    const mainNav = document.getElementById('mainNav');
+    let envelopeOpened = false;
+
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      envelope3D.classList.add('is-opening');
+      playCeremonialChime('open');
+
+      setTimeout(() => {
+        launchConfetti(window.innerWidth / 2, window.innerHeight * 0.48, 115);
+      }, 420);
+
+      setTimeout(() => {
+        envelopeOverlay.classList.add('hidden-stage');
+        mainNav.classList.remove('opacity-0', 'pointer-events-none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1150);
+    }
+
+    function replayEnvelope() {
+      envelopeOpened = false;
+      envelope3D.classList.remove('is-opening');
+      envelope3D.style.transform = '';
+      envelopeOverlay.classList.remove('hidden-stage');
+      mainNav.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    envelope3D.addEventListener('click', openEnvelope);
+    envelope3D.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+    openEnvelopeBtn.addEventListener('click', openEnvelope);
+    replayEnvelopeBtn.addEventListener('click', replayEnvelope);
+
+    if (isFinePointer) {
+      envelopeOverlay.addEventListener('mousemove', (e) => {
+        if (envelopeOpened) return;
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -14;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 16;
+        envelope3D.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+    }
+
+    /* ---------------------------------------------------------
+       6. EFECTO SPOTLIGHT & TILT 3D EN DISPOSITIVOS CON MOUSE
+       --------------------------------------------------------- */
+    if (isFinePointer) {
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      const heroCard = document.getElementById('heroCard');
+      heroCard.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = heroCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroCard.style.transform = `rotateX(${y * -6}deg) rotateY(${x * 6}deg)`;
+      });
+      heroCard.addEventListener('mouseleave', () => {
+        heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    /* ---------------------------------------------------------
+       7. CONTROLES DE SONIDO, PROGRESO Y CELEBRACIÓN
+       --------------------------------------------------------- */
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIconOn = document.getElementById('soundIconOn');
+    const soundIconOff = document.getElementById('soundIconOff');
+
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIconOn.classList.toggle('hidden', !soundEnabled);
+      soundIconOff.classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) playCeremonialChime('click');
+      showToast(soundEnabled ? 'Sonido ceremonial activado' : 'Sonido silenciado');
+    });
+
+    document.getElementById('celebrateHeroBtn').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top, 105);
+      playCeremonialChime('celebrate');
+      spawnFloatingEmoji('🎓', rect.left + rect.width / 2, rect.top);
+      spawnFloatingEmoji('✨', rect.left + rect.width / 2 + 25, rect.top - 10);
+      showToast('¡Felicidades José Geremías! 🎓');
+    });
+
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    /* ---------------------------------------------------------
+       8. REACCIONES INTERACTIVAS DE DEDICATORIA
+       --------------------------------------------------------- */
+    const reactionStoreKey = 'grad_invitacion_reactions_v1';
+    const savedReactions = JSON.parse(localStorage.getItem(reactionStoreKey) || '{"bless":12,"grad":18,"clap":24}');
+
+    function syncReactionCounts() {
+      document.querySelectorAll('.reaction-count').forEach((el) => {
+        const key = el.dataset.key;
+        if (savedReactions[key] !== undefined) el.textContent = savedReactions[key];
+      });
+    }
+    syncReactionCounts();
+
+    function spawnFloatingEmoji(emoji, x, y) {
+      const el = document.createElement('span');
+      el.className = 'reaction-float';
+      el.textContent = emoji;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.setProperty('--drift', `${(Math.random() - 0.5) * 80}px`);
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1850);
+    }
+
+    document.querySelectorAll('.reaction-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const emoji = btn.dataset.emoji;
+        const countEl = btn.querySelector('.reaction-count');
+        const key = countEl.dataset.key;
+        savedReactions[key] = (savedReactions[key] || 0) + 1;
+        localStorage.setItem(reactionStoreKey, JSON.stringify(savedReactions));
+        syncReactionCounts();
+
+        const rect = btn.getBoundingClientRect();
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => {
+            spawnFloatingEmoji(emoji, rect.left + rect.width / 2 + (Math.random() - 0.5) * 28, rect.top);
+          }, i * 110);
+        }
+        playCeremonialChime('click');
+      });
+    });
+
+    /* ---------------------------------------------------------
+       9. CUENTA REGRESIVA + CALENDARIO (.ICS & GOOGLE CALENDAR)
+       --------------------------------------------------------- */
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetEventDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMinutes').textContent = '00';
+        document.getElementById('cdSeconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function toCalendarStamp(date) {
+      return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+    const eventEndDate = new Date(targetEventDate.getTime() + 3 * 60 * 60 * 1000);
+    const gcalParams = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: `${EVENT_CONFIG.eventTitle} — ${EVENT_CONFIG.graduateName}`,
+      dates: `${toCalendarStamp(targetEventDate)}/${toCalendarStamp(eventEndDate)}`,
+      details: `Culto de acción de gracias con motivo de Graduación de ${EVENT_CONFIG.graduateName}. Por su amable asistencia estaremos muy agradecidos.`,
+      location: EVENT_CONFIG.locationLabel
+    });
+    document.getElementById('googleCalLink').href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Graduacion//Invitacion Digital//ES',
+        'BEGIN:VEVENT',
+        `DTSTART:${toCalendarStamp(targetEventDate)}`,
+        `DTEND:${toCalendarStamp(eventEndDate)}`,
+        `SUMMARY:${EVENT_CONFIG.eventTitle} - ${EVENT_CONFIG.graduateName}`,
+        `DESCRIPTION:Culto de acción de gracias con motivo de Graduación de ${EVENT_CONFIG.graduateName}.`,
+        `LOCATION:${EVENT_CONFIG.locationLabel}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Invitacion-Graduacion-Jose-Geremias.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Recordatorio .ics descargado 📅');
+    });
+
+    document.getElementById('copyInviteBtn').addEventListener('click', async () => {
+      const shareText = `🎓 Invitación de Graduación\n\n${EVENT_CONFIG.graduateName} tiene el honor de invitar a Ud. y apreciable familia al Culto de Acción de Gracias con motivo de su Graduación.\n\n📅 Día: ${EVENT_CONFIG.dayLabel}\n🕐 Hora: ${EVENT_CONFIG.timeLabel}\n📍 Lugar: ${EVENT_CONFIG.locationLabel}\n\nPor su amable asistencia estaremos muy agradecidos.`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Invitación de Graduación', text: shareText, url: window.location.href });
+          return;
+        } catch (_) { }
+      }
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showToast('Texto de invitación copiado al portapapeles ✨');
+      } catch (_) {
+        showToast('Listo para compartir tu invitación');
+      }
+    });
+
+    /* ---------------------------------------------------------
+       10. TOAST HELPER & INIT
+       --------------------------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    if (isFinePointer) {
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+    }
+
+    let resizeTimeout = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        resizeCanvases();
+        initBgParticles();
+      }, 150);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!envelopeOpened) return;
+      if (e.target.closest('button, a')) return;
+      launchConfetti(e.clientX, e.clientY, 12);
+    });
+
+    resizeCanvases();
+    initBgParticles();
+    animateBg();
+    animateConfetti();
+  </script>
+</body>
+
+</html>
